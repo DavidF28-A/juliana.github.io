@@ -1,0 +1,74 @@
+:root {
+  --bg1: #0f0c29;
+  --bg2: #302b63;
+  --bg3: #24243e;
+  --txt: #f8fafc;
+  --muted: #cbd5e1;
+}
+
+/* Fondo degradado animado */
+html, body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  color: var(--txt);
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3));
+  background-size: 200% 200%;
+  animation: bgShift 16s ease-in-out infinite;
+  /* Fix de altura móvil usando --vh si está disponible */
+  min-height: calc(var(--vh, 1vh) * 100);
+  display: grid;
+  place-items: center;
+}
+
+@keyframes bgShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Contenido centrado */
+.container {
+  width: min(1000px, 92vw);
+  text-align: center;
+  padding: clamp(16px, 4vw, 48px);
+  /* Un toque de vidrio sutil sin robar protagonismo */
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 28px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+
+/* Título tipo caligrafía */
+.headline {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(42px, 6vw, 86px);
+  margin: 0 0 12px;
+  line-height: 1.05;
+  text-shadow: 0 6px 18px rgba(0,0,0,.45);
+}
+
+/* Mensaje grande y elegante */
+.message {
+  margin: 0;
+  color: var(--txt);
+  opacity: 0.95;
+  font-weight: 300;
+  letter-spacing: 0.2px;
+  line-height: 1.8;
+  font-size: clamp(18px, 2.1vw, 24px);
+}
+
+/* Ajustes para pantallas muy pequeñas */
+@media (max-width: 380px) {
+  .container {
+    border-radius: 20px;
+    padding: 16px;
+  }
+  .message {
+    line-height: 1.7;
+  }
+}
